@@ -834,11 +834,189 @@ tar_target(
 ),
 
 
+# ------------------------------------------------------------
+## root biomass
+
   tar_target(
-    name = functional_traits,
-    command = print("x")
+    name = root_biomass_model,
+    command = glmmTMB(
+      root_biomass ~
+        fg_removed*temperature_scaled +
+        fg_removed*precipitation_scaled +
+        (1 | siteID/blockID),
+      family = Gamma(link = "log"),
+      data = root_analysis
+    )
+
   ),
 
+# Full-model coefficient table
+
+tar_target(
+  name = root_biomass_model_results,
+  command = broom.mixed::tidy(
+    root_biomass_model,
+    effects = "fixed",
+    conf.int = TRUE
+  ) |>
+    clean_comp_model_terms() |>
+    mutate(
+      estimate = round(estimate, 3),
+      std.error = round(std.error, 3),
+      statistic = round(statistic, 3),
+      conf.low = round(conf.low, 3),
+      conf.high = round(conf.high, 3),
+      p.value = round(p.value, 3)
+    ) |>
+    select(-effect, -component)
+
+),
+
+tar_target(
+  name = root_biomass_model_results_table,
+  command = {
+    results_df <- root_biomass_model_results |>
+      mutate(p.value = format.pval(p.value, digits = 3, eps = 0.001))
+
+    results_df |>
+      gt() |>
+      cols_label(
+        term = "Model term",
+        estimate = "Estimate",
+        std.error = "SE",
+        conf.low = "Lower 95% CI",
+        conf.high = "Upper 95% CI",
+        p.value = md("*p*-value")
+      ) |>
+      tab_style(
+        style = cell_text(weight = "bold"),
+        locations = cells_body(rows = root_biomass_model_results$p.value < 0.05)
+      ) |>
+      tab_style(
+        style = cell_text(style = "italic"),
+        locations = cells_body(
+          rows = root_biomass_model_results$p.value >= 0.05 &
+            root_biomass_model_results$p.value <= 0.07
+        )
+      )
+  }
+
+),
+
+
+# DHARMa diagnostics
+
+tar_target(
+  name = root_biomass_dharma,
+  command = {
+    set.seed(123)
+    DHARMa::simulateResiduals(
+      fittedModel = mod_G_comp,
+      n = 1000
+    )
+  }
+
+),
+
+tar_target(
+  name = root_biomass_dharma_plot,
+  command = plot(root_biomass_dharma)
+
+),
+
+# ------------------------------------------------------------
+# Root dry matter content
+
+  tar_target(
+    name = rdmc_model,
+    command =
+      {
+        root_analysiszero <- root_analysis |>
+          filter(root_dry_matter_content >=0)
+
+      glmmTMB(
+      root_dry_matter_content ~
+        fg_removed*temperature_scaled +
+        fg_removed*precipitation_scaled +
+        (1 | siteID/blockID),
+      family = Gamma(link = "log"),
+      data = root_analysiszero
+    )}
+
+  ),
+
+# Full-model coefficient table
+
+tar_target(
+  name = rdmc_model_results,
+  command = broom.mixed::tidy(
+    rdmc_model,
+    effects = "fixed",
+    conf.int = TRUE
+  ) |>
+    clean_comp_model_terms() |>
+    mutate(
+      estimate = round(estimate, 3),
+      std.error = round(std.error, 3),
+      statistic = round(statistic, 3),
+      conf.low = round(conf.low, 3),
+      conf.high = round(conf.high, 3),
+      p.value = round(p.value, 3)
+    ) |>
+    select(-effect, -component)
+
+),
+
+tar_target(
+  name = rdmc_model_results_table,
+  command = {
+    results_df <- rdmc_model_results |>
+      mutate(p.value = format.pval(p.value, digits = 3, eps = 0.001))
+
+    results_df |>
+      gt() |>
+      cols_label(
+        term = "Model term",
+        estimate = "Estimate",
+        std.error = "SE",
+        conf.low = "Lower 95% CI",
+        conf.high = "Upper 95% CI",
+        p.value = md("*p*-value")
+      ) |>
+      tab_style(
+        style = cell_text(weight = "bold"),
+        locations = cells_body(rows = rdmc_model_results$p.value < 0.05)
+      ) |>
+      tab_style(
+        style = cell_text(style = "italic"),
+        locations = cells_body(
+          rows = rdmc_model_results$p.value >= 0.05 &
+            rdmc_model_results$p.value <= 0.07
+        )
+      )
+  }
+
+),
+
+# DHARMa diagnostics
+
+tar_target(
+  name = rdmc_dharma,
+  command = {
+    set.seed(123)
+    DHARMa::simulateResiduals(
+      fittedModel = rdmc_model,
+      n = 1000
+    )
+  }
+
+),
+
+tar_target(
+  name = rdmc_dharma_plot,
+  command = plot(rdmc_dharma)
+
+),
 
 
 ### Is this stuff still needed?
