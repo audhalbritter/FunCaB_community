@@ -42,7 +42,7 @@ figure_plan <- list(
         ggplot(aes(x = fg_removed, y = removed_biomass, fill = removed_fg)) +
         geom_col() +
         scale_fill_manual(
-          values = c("G" = "green", "F" = "purple", "B" = "orange"),
+          values = c("G" = "#79BA47", "F" = "purple", "B" = "orange"),
           name = "Functional group"
         ) +
         facet_grid(temperature_level ~ precipitation_level) +
@@ -64,7 +64,7 @@ figure_plan <- list(
         ggplot(aes(x = fg_removed, y = prop_removed_biomass_trt, fill = removed_fg)) +
         geom_col() +
         scale_fill_manual(
-          values = c("G" = "green", "F" = "purple", "B" = "orange"),
+          values = c("G" = "#79BA47", "F" = "purple", "B" = "orange"),
           name = "Removed FG"
         ) +
         facet_grid(temperature_level ~ precipitation_level) +
@@ -148,15 +148,15 @@ figure_plan <- list(
         facet_grid(comparison ~ treatment, drop = FALSE) +
         scale_fill_manual(
           values = c(
-            "B" = "#BC94D1",  # Purple
+            "F" = "#BC94D1",  # Purple
             "G" = "#79BA47",  # Green
-            "F" = "#CC8E3D"   # Orange
+            "B" = "#CC8E3D"   # Orange
           ),
           name = "Functional Group"
         ) +
         scale_alpha_manual(
           values = c("Present" = 1.0, "Removed" = 0.15),
-          name = "Status"
+          name = " "
         ) +
         guides(
           fill  = guide_legend(override.aes = list(alpha = 1)),
@@ -188,7 +188,7 @@ figure_plan <- list(
         geom_point(alpha = 0.6, size = 2) +
         geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "grey50") +
         scale_color_manual(
-          values = c("G" = "green", "F" = "purple", "B" = "orange"),
+          values = c("G" = "#79BA47", "F" = "purple", "B" = "orange"),
           name = "Functional group"
         ) +
         facet_grid(temperature_level ~ precipitation_level) +
@@ -210,7 +210,7 @@ figure_plan <- list(
         ggplot(aes(x = siteID, y = total_control_biomass, fill = removed_fg)) +
         geom_col() +
         scale_fill_manual(
-          values = c("G" = "green", "F" = "purple", "B" = "orange"),
+          values = c("G" = "#79BA47", "F" = "purple", "B" = "orange"),
           name = "Functional group"
         ) +
         theme_bw() +
@@ -315,6 +315,42 @@ figure_plan <- list(
       labs(
         x = "Scaled precipitation",
         y = "G × F interaction in bryophyte biomass (g m⁻²)" # is this the correct unit?
+      ) +
+      theme_classic()+
+      facet_wrap(~contrast)
+  ),
+
+  tar_target(
+    name = fig_G_temperature_contrast,
+      command = ggplot(
+        G_comp_contrasts_temperature,
+        aes(x = temperature_scaled, y = estimate)
+      ) +
+      geom_hline(yintercept = 0, linetype = "dashed") +
+      geom_pointrange(
+        aes(ymin = asymp.LCL, ymax = asymp.UCL)
+      ) +
+      labs(
+        x = "Scaled temperature",
+        y = "B × F interaction in graminoid biomass (g m⁻²)" # is this the correct unit?
+      ) +
+      theme_classic()+
+      facet_wrap(~contrast)
+  ),
+
+  tar_target(
+    name = fig_G_precipitation_contrast,
+      command = ggplot(
+        G_comp_contrasts_precipitation,
+        aes(x = precipitation_scaled, y = estimate)
+      ) +
+      geom_hline(yintercept = 0, linetype = "dashed") +
+      geom_pointrange(
+        aes(ymin = asymp.LCL, ymax = asymp.UCL)
+      ) +
+      labs(
+        x = "Scaled precipitation",
+        y = "B × F interaction in graminoid biomass (g m⁻²)" # is this the correct unit?
       ) +
       theme_classic()+
       facet_wrap(~contrast)
@@ -512,6 +548,41 @@ figure_plan <- list(
       ) +
       theme_classic() +
       facet_grid(~category)
+  ),
+  tar_target(
+    name = fig_F_temperature_contrast,
+    command = ggplot(
+      F_comp_contrasts_temperature,
+      aes(x = temperature_scaled, y = estimate)
+    ) +
+      geom_hline(yintercept = 0, linetype = "dashed") +
+      geom_pointrange(
+        aes(ymin = asymp.LCL, ymax = asymp.UCL)
+      ) +
+      labs(
+        x = "Scaled temperature",
+        y = "G × B interaction in forb biomass (g m⁻²)" # is this the correct unit?
+      ) +
+      theme_classic()+
+      facet_wrap(~contrast)
+  ),
+
+  tar_target(
+    name = fig_F_precipitation_contrast,
+    command = ggplot(
+      F_comp_contrasts_precipitation,
+      aes(x = precipitation_scaled, y = estimate)
+    ) +
+      geom_hline(yintercept = 0, linetype = "dashed") +
+      geom_pointrange(
+        aes(ymin = asymp.LCL, ymax = asymp.UCL)
+      ) +
+      labs(
+        x = "Scaled precipitation",
+        y = "G × B interaction in forb biomass (g m⁻²)" # is this the correct unit?
+      ) +
+      theme_classic()+
+      facet_wrap(~contrast)
   )
 
 )
