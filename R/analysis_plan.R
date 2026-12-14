@@ -117,7 +117,7 @@ tar_target(
       select(contrast, ratio, SE, asymp.LCL, asymp.UCL, z.ratio, p.value) |>
       gt() |>
       cols_label(
-        contrast = "Removal (vs none)",
+        contrast = "Functional group removal (vs none)",
         ratio = "Biomass ratio",
         SE = "SE",
         asymp.LCL = "Lower 95% CI",
@@ -298,6 +298,37 @@ tar_target(
       }
   ),
 
+  tar_target(
+    name = B_comp_contrasts_temperature_results,
+    command =
+      B_comp_contrasts_temperature |>
+      select(contrast, temperature_scaled, estimate, SE, asymp.LCL, asymp.UCL, z.ratio, p.value) |>
+      mutate(
+        estimate = round(estimate, 3),
+        SE = round(SE, 3),
+        asymp.LCL = round(asymp.LCL, 3),
+        asymp.UCL = round(asymp.UCL, 3),
+        z.ratio = round(z.ratio, 3),
+        p.value = round(p.value, 3)
+      ) |>
+      gt() |>
+     cols_label(
+       contrast = "Functional group removal (vs none)",
+       estimate = "Estimate",
+       temperature_scaled = "Temperature",
+       SE = "SE",
+       asymp.LCL = "Lower 95% CI",
+       asymp.UCL = "Upper 95% CI",
+       z.ratio = "z",
+       p.value = md("*p*-value")
+     ) |>
+     tab_style(
+       style = cell_text(weight = "bold"),
+       locations = cells_body(rows = p.value < 0.05)
+     )
+
+  ),
+
 
 
   # ------------------------------------------------------------
@@ -365,6 +396,35 @@ tar_target(
     }
   ),
 
+  tar_target(
+    name = B_comp_contrasts_precipitation_results,
+    command =
+      B_comp_contrasts_precipitation |>
+      select(contrast, precipitation_scaled, estimate, SE, asymp.LCL, asymp.UCL, z.ratio, p.value) |>
+      mutate(
+        estimate = round(estimate, 3),
+        SE = round(SE, 3),
+        asymp.LCL = round(asymp.LCL, 3),
+        asymp.UCL = round(asymp.UCL, 3),
+        z.ratio = round(z.ratio, 3),
+        p.value = round(p.value, 3)
+      ) |>
+      gt() |>
+      cols_label(
+        contrast = "Functional group removal (vs none)",
+        estimate = "Estimate",
+        precipitation_scaled = "Precipitation",
+        SE = "SE",
+        asymp.LCL = "Lower 95% CI",
+        asymp.UCL = "Upper 95% CI",
+        z.ratio = "z",
+        p.value = md("*p*-value")
+      ) |>
+      tab_style(
+        style = cell_text(weight = "bold"),
+        locations = cells_body(rows = p.value < 0.05)
+      )
+  ),
 
 
 
@@ -535,6 +595,37 @@ tar_target(
   }
 ),
 
+  tar_target(
+    name = F_comp_contrasts_temperature_results,
+    command =
+      F_comp_contrasts_temperature |>
+      select(contrast, temperature_scaled, estimate, SE, asymp.LCL, asymp.UCL, z.ratio, p.value) |>
+      mutate(
+        estimate = round(estimate, 3),
+        SE = round(SE, 3),
+        asymp.LCL = round(asymp.LCL, 3),
+        asymp.UCL = round(asymp.UCL, 3),
+        z.ratio = round(z.ratio, 3),
+        p.value = round(p.value, 3)
+      ) |>
+      gt() |>
+      cols_label(
+        contrast = "Functional group removal (vs none)",
+        estimate = "Estimate",
+        temperature_scaled = "Temperature",
+        SE = "SE",
+        asymp.LCL = "Lower 95% CI",
+        asymp.UCL = "Upper 95% CI",
+        z.ratio = "z",
+        p.value = md("*p*-value")
+      ) |>
+      tab_style(
+        style = cell_text(weight = "bold"),
+        locations = cells_body(rows = p.value < 0.05)
+      )
+  ),
+
+
 
 # Precipitation-dependent contrasts; temperature fixed at mean
 tar_target(
@@ -599,6 +690,36 @@ tar_target(
   }
 
 ),
+  tar_target(
+    name = F_comp_contrasts_precipitation_results,
+    command =
+      F_comp_contrasts_precipitation |>
+      select(contrast, precipitation_scaled, estimate, SE, asymp.LCL, asymp.UCL, z.ratio, p.value) |>
+      mutate(
+        estimate = round(estimate, 3),
+        SE = round(SE, 3),
+        asymp.LCL = round(asymp.LCL, 3),
+        asymp.UCL = round(asymp.UCL, 3),
+        z.ratio = round(z.ratio, 3),
+        p.value = round(p.value, 3)
+      ) |>
+      gt() |>
+      cols_label(
+        contrast = "Functional group removal (vs none)",
+        estimate = "Estimate",
+        precipitation_scaled = "Precipitation",
+        SE = "SE",
+        asymp.LCL = "Lower 95% CI",
+        asymp.UCL = "Upper 95% CI",
+        z.ratio = "z",
+        p.value = md("*p*-value")
+      ) |>
+      tab_style(
+        style = cell_text(weight = "bold"),
+        locations = cells_body(rows = p.value < 0.05)
+      )
+  ),
+
 
 
 
@@ -768,6 +889,37 @@ tar_target(
 
 ),
 
+  tar_target(
+    name = G_comp_contrasts_temperature_results,
+    command =
+      G_comp_contrasts_temperature |>
+      select(contrast, temperature_scaled, estimate, SE, asymp.LCL, asymp.UCL, z.ratio, p.value) |>
+      mutate(
+        estimate = round(estimate, 3),
+        SE = round(SE, 3),
+        asymp.LCL = round(asymp.LCL, 3),
+        asymp.UCL = round(asymp.UCL, 3),
+        z.ratio = round(z.ratio, 3),
+        p.value = round(p.value, 3)
+      ) |>
+      gt() |>
+      cols_label(
+        contrast = "Functional group removal (vs none)",
+        estimate = "Estimate",
+        temperature_scaled = "Temperature",
+        SE = "SE",
+        asymp.LCL = "Lower 95% CI",
+        asymp.UCL = "Upper 95% CI",
+        z.ratio = "z",
+        p.value = md("*p*-value")
+      ) |>
+      tab_style(
+        style = cell_text(weight = "bold"),
+        locations = cells_body(rows = p.value < 0.05)
+      )
+  ),
+
+
 
 
 # Precipitation-dependent contrasts; temperature fixed at mean
@@ -832,6 +984,36 @@ tar_target(
 
   }
 ),
+
+  tar_target(
+    name = G_comp_contrasts_precipitation_results,
+    command =
+      G_comp_contrasts_precipitation |>
+      select(contrast, precipitation_scaled, estimate, SE, asymp.LCL, asymp.UCL, z.ratio, p.value) |>
+      mutate(
+        estimate = round(estimate, 3),
+        SE = round(SE, 3),
+        asymp.LCL = round(asymp.LCL, 3),
+        asymp.UCL = round(asymp.UCL, 3),
+        z.ratio = round(z.ratio, 3),
+        p.value = round(p.value, 3)
+      ) |>
+      gt() |>
+      cols_label(
+        contrast = "Functional group removal (vs none)",
+        estimate = "Estimate",
+        precipitation_scaled = "Precipitation",
+        SE = "SE",
+        asymp.LCL = "Lower 95% CI",
+        asymp.UCL = "Upper 95% CI",
+        z.ratio = "z",
+        p.value = md("*p*-value")
+      ) |>
+      tab_style(
+        style = cell_text(weight = "bold"),
+        locations = cells_body(rows = p.value < 0.05)
+      )
+  ),
 
 
 # ------------------------------------------------------------
