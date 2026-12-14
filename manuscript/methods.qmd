@@ -96,7 +96,9 @@ standing_biomass_22_wide |>
 
 **PART 1: Community analysis**
 
-**Functional group richness:** compare full model with 2-way interaction model
+**Functional group richness:** 
+
+compare full model with 2-way interaction model
 
 To test how functional group richness (i.e. number of remaining functional groups) affects standing biomass, we ran a Gaussian glmmTMB models with standing biomass as response and functional group richness, temperature and precipitation as predictors. Block nested within site (`1|siteID/blockID`) was used as random effect. Temperature and precipitation were scaled. We compared the full model with all interactions to the two-way interaction model (see below).
 
@@ -106,7 +108,7 @@ To test how functional group richness (i.e. number of remaining functional group
 
 **Factorial functional group:** 
 
-Due to limited power, only 2-way interactions are considered for the factorial functional group analysis.
+Due to limited power, only 2-way interactions were considered for the factorial functional group analysis.
 
 How does functional group removal affect standing biomass:\
 **Response**: total standing biomass\
@@ -148,7 +150,7 @@ mod_B_comp <- glmmTMB(
 
 **PART 2: Functional group analysis**
 
-For subset of functional group remaining, i.e. here only described for plots where bryophytes are present:\
+For a subset of functional group remaining, i.e. here only described for plots where bryophytes are present:\
 **Response** = bryophyte biomass\
 **Predictors** = the *other* two removals (`G_treat`, `F_treat`) × climate\
 
@@ -178,10 +180,11 @@ mod_B_comp <- glmmTMB(
 ```
 
 **Testing for climate and functional group effects**
+
 Main effects of the above model, replicated for forbs and graminoids, are extracted from the model summary.
 To dig deeper into the climate-dependent contrasts, and the effects of each functional group's presence on the above-ground biomass of the target functional group (bryophytes in the example above), we computed estimated marginal means from the fitted models using the `emmeans` package. Group means of the treatments and control were then compared along each climate gradient, once for temperature (precipitation kept constant) and once for precipitation (temperature kept constant).
 
-A description of the pairwise comparisons can be found below:
+The table below illustrates the pairwise comparisons of the forb and graminoid removal treatments when bryophytes remain present:
 
 |               | **F remains** | **F removed** |
 |---------------|:--------------|:--------------|
@@ -189,25 +192,25 @@ A description of the pairwise comparisons can be found below:
 | **G removed** | G removal     | GF removal    |
 
 
-*Primary contrasts (functional group vs control):*
-To test for the primary effects of  contrasts of G removal, F removal, and GF removal versus control (neither G nor F removed).
 
-\
 *Does functional group removal depend on other functional groups:*
+To test for the individual effects of functional groups, we ran primary contrasts between the control plots and plots where only forbs or graminoids had been removed separately, and in combination.\
 
-What is the extra effect of adding G removal on top of F removal or vice versa:
+We then ran secondary, or interactive, contrasts to determine whether the effect of functional group removal is dependent on other functional groups:
 
 - GF vs F only
 
 - GF vs G only
 
-Is the effect of removing one FG the same as when the other group is still present? (interaction)
+Lastly, we test the effect of removing one FG the same as when the other group is still present (interaction):
 
 - Effect of removing G when F is kept: `G − control`
 
 - Effect of removing G when F is already gone: `GF − F`
 
 - Does removal of G depend on F: `(GF − F) − (G − control)`\
+
+
 
 ```{r}
 #| label: fig-factorial-comparisons-overview

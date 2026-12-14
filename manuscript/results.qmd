@@ -44,9 +44,9 @@ pretty_model_table(fg_richness_tidy)
 
 ```
 
-### Functional group removed (factorial)
+### Functional group removed identity (factorial)
 
-- Total standing biomass decreases when graminoids in combination with forbs or bryophytes are removed. There is a trend for F:B.
+- Total standing biomass decreases when graminoids in combination with forbs or bryophytes are removed. There is a trend for F:B (@tbl-results-total-biomass-model).
 
 - Biomass also decreases in wetter places when bryophytes are removed.
 
@@ -133,10 +133,10 @@ total_comp_model_results |>
   )
 ```
 
-
+The contrast results shown below are for fixed mean temperature and precipitation:
 ```{r}
 #| label: tbl-results-total-biomass-contrasts
-#| tbl-cap: "Model results for the total biomass model"
+#| tbl-cap: "Contrast results for the total biomass model"
 #| echo: false
 #| warning: false
 #| message: false
@@ -164,26 +164,28 @@ B_comp_model_results_table
 ```
 
 ```{r}
-#| label: fig-results-bryophyte-precipitation-biomass
+#| label: tbl-results-bryophyte-biomass--contrasts-temp
 #| echo: false
 #| warning: false
 #| message: false
 
-# print in results
-tar_read(fig_B_comp_precipitation_contrast)
+# load in results
+tar_load(B_comp_contrasts_temperature_results)
+
+B_comp_contrasts_temperature_results
 ```
 
 ```{r}
-#| label: fig-results-bryophyte-biomass-temperature
+#| label: tbl-results-bryophyte-biomass-contrasts-precip
 #| echo: false
 #| warning: false
 #| message: false
 
-# print in results
-tar_read(fig_B_comp_temperature_contrast)
-```
+# load in results
+tar_load(B_comp_contrasts_precipitation_results)
 
-The results could also be presented thus (maybe better, since we don't really have continuous climate gradients):
+B_comp_contrasts_precipitation_results
+```
 
 ```{r}
 #| label: fig-results-bryophyte-biomass-temperature-contrasts
@@ -205,7 +207,12 @@ tar_read(fig_B_temperature_contrast)
 tar_read(fig_B_precipitation_contrast)
 ```
 
+
+
 #### Graminoids present
+
+Graminoid functional-group compensation model. Graminoids are retained; effects of forb and bryophyte removal.\
+Graminoid biomass increases toward warmer and wetter conditions (@tbl-results-graminoid-biomass-model). 
 
 ```{r}
 #| label: tbl-results-graminoid-biomass-model
@@ -220,13 +227,37 @@ G_comp_model_results_table
 ```
 
 ```{r}
+#| label: tbl-results-graminoid-biomass--contrasts-temp
+#| echo: false
+#| warning: false
+#| message: false
+
+# load in results
+tar_load(G_comp_contrasts_temperature_results)
+
+G_comp_contrasts_temperature_results
+```
+
+```{r}
+#| label: tbl-results-graminoid-biomass-contrasts-precip
+#| echo: false
+#| warning: false
+#| message: false
+
+# load in results
+tar_load(G_comp_contrasts_precipitation_results)
+
+G_comp_contrasts_precipitation_results
+```
+
+```{r}
 #| label: fig-results-graminoid-precipitation-biomass
 #| echo: false
 #| warning: false
 #| message: false
 
 # print in results
-tar_read(fig_G_comp_precipitation_contrast)
+tar_read(fig_G_precipitation_contrast)
 ```
 
 ```{r}
@@ -236,10 +267,15 @@ tar_read(fig_G_comp_precipitation_contrast)
 #| message: false
 
 # print in results
-tar_read(fig_G_comp_temperature_contrast)
+tar_read(fig_G_temperature_contrast)
 ```
 
+
+
 #### Forbs present
+
+Forb biomass is unaffected by neighbour removal, also along both climate gradients (@tbl-results-forb-biomass-model).
+(The pairwise contrasts can be removed from this section to the appendix, or removed altogether).
 
 ```{r}
 #| label: tbl-results-forb-biomass-model
@@ -254,13 +290,37 @@ F_comp_model_results_table
 ```
 
 ```{r}
+#| label: tbl-results-forb-biomass--contrasts-temp
+#| echo: false
+#| warning: false
+#| message: false
+
+# load in results
+tar_load(F_comp_contrasts_temperature_results)
+
+F_comp_contrasts_temperature_results
+```
+
+```{r}
+#| label: tbl-results-forb-biomass-contrasts-precip
+#| echo: false
+#| warning: false
+#| message: false
+
+# load in results
+tar_load(F_comp_contrasts_precipitation_results)
+
+F_comp_contrasts_precipitation_results
+```
+
+```{r}
 #| label: fig-results-forb-precipitation-biomass
 #| echo: false
 #| warning: false
 #| message: false
 
 # print in results
-tar_read(fig_F_comp_precipitation_contrast)
+tar_read(fig_F_precipitation_contrast)
 ```
 
 ```{r}
@@ -270,7 +330,7 @@ tar_read(fig_F_comp_precipitation_contrast)
 #| message: false
 
 # print in results
-tar_read(fig_F_comp_temperature_contrast)
+tar_read(fig_F_temperature_contrast)
 ```
 
 #### Root biomass
